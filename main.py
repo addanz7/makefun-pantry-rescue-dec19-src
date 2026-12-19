@@ -19,9 +19,14 @@ Pro tip: Never dump all the water in at once — gradual whisking keeps the pean
 
 
 def check_entry(text):
-    # Character band: 600-950, hard cap 1000.
-    assert 600 <= len(text) <= 950, f"entry is {len(text)} chars, outside 600-950"
-    assert len(text) <= 1000, "entry exceeds the 1000-char hard cap"
+    # Judge criteria: 600-950 chars (1000 hard cap), exact ratios,
+    # ordered steps and one pro tip, cupboard staples only.
+    MIN_CHARS, MAX_CHARS, HARD_CAP = 600, 950, 1000
+    assert MIN_CHARS <= len(text) <= MAX_CHARS, (
+        f"entry is {len(text)} chars, outside {MIN_CHARS}-{MAX_CHARS}"
+    )
+    assert len(text) <= HARD_CAP, f"entry exceeds the {HARD_CAP}-char hard cap"
+    assert text.count("Pro tip:") == 1, "exactly one pro tip required"
     # Several lines, card structure.
     lines = text.splitlines()
     assert len(lines) >= 5, "recipe card needs several lines"
